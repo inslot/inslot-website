@@ -18,7 +18,6 @@
       --primary: #2C74FF;
       --primary-light: #3EA2FF;
       --primary-gradient: linear-gradient(90deg, #3EA2FF 0%, #5E6EFF 100%);
-      --purple: #995AFF;
       --bg: #FFFFFF;
       --bg-alt: #FAFAFA;
       --text: #000000;
@@ -37,256 +36,136 @@
       --radius-sm: 12px;
     }
 
-    html { scroll-behavior: smooth; scroll-margin-top: calc(var(--nav-h) + 24px); }
-
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
+      background: var(--bg); color: var(--text);
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
     }
 
-    /* ═══════════════════════════════════════════
-       NAV
-    ═══════════════════════════════════════════ */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 700;
-      height: var(--nav-h);
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-light);
-    }
-    .nav-inner {
-      max-width: 1200px; margin: 0 auto;
-      padding: 0 48px; height: 100%;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo {
-      font-size: 22px; font-weight: 900;
-      color: var(--text); text-decoration: none;
-      letter-spacing: -0.5px;
-    }
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 700; height: var(--nav-h); background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-light); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 22px; font-weight: 900; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
     .logo span { color: var(--primary); }
     .nav-links { display: flex; align-items: center; gap: 32px; }
-    .nav-links a {
-      font-size: 14px; font-weight: 600; color: var(--text-sub);
-      text-decoration: none; transition: color 0.2s;
-    }
+    .nav-links a { font-size: 14px; font-weight: 600; color: var(--text-sub); text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      font-size: 14px; font-weight: 700;
-      color: #fff !important; background: var(--text);
-      padding: 8px 20px; border-radius: 100px;
-      transition: background 0.2s;
-    }
-    .nav-cta:hover { background: var(--primary) !important; color: #fff; }
+    .nav-cta { font-size: 14px; font-weight: 700; color: #fff !important; background: var(--text); padding: 8px 20px; border-radius: 100px; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--primary) !important; }
 
-    /* ═══════════════════════════════════════════
-       HERO
-    ═══════════════════════════════════════════ */
-    .hero {
-      padding: 140px 48px 80px;
-      max-width: 1200px; margin: 0 auto;
-      display: flex; align-items: center; gap: 60px;
-    }
+    /* ── HERO ── */
+    .hero { padding: 140px 48px 80px; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 60px; }
     .hero-text { flex: 1; min-width: 0; }
-    .hero-visual { flex: 1; min-width: 0; position: relative; }
-
-    .hero h1 {
-      font-size: 48px; font-weight: 800;
-      line-height: 1.35; letter-spacing: -1.5px;
-      margin-bottom: 20px;
-    }
-    .hero h1 .gradient-text {
-      background-image: var(--primary-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 8s linear infinite, hueShift 5s ease-in-out infinite;
-      background-size: 200% center;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% center; }
-      100% { background-position: -200% center; }
-    }
-    @keyframes hueShift {
-      0%, 100% { filter: hue-rotate(0deg); }
-      50% { filter: hue-rotate(15deg); }
-    }
-
-    .hero p {
-      font-size: 18px; color: var(--text-sub);
-      line-height: 1.8; margin-bottom: 36px;
-      max-width: 460px;
-    }
+    .hero-visual { flex: 1.1; min-width: 0; position: relative; }
+    .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.35; letter-spacing: -1.5px; margin-bottom: 20px; }
+    .hero h1 .grad { background-image: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 8s linear infinite, hueShift 5s ease-in-out infinite; background-size: 200% center; }
+    @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
+    @keyframes hueShift { 0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(15deg)} }
+    .hero p { font-size: 18px; color: var(--text-sub); line-height: 1.8; margin-bottom: 36px; max-width: 460px; }
     .hero-cta { display: flex; align-items: center; gap: 16px; }
-
-    .btn-3d {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 180px; height: 56px;
-      font-size: 18px; font-weight: 800;
-      color: var(--text); background: #fff;
-      border: 2px solid #000; border-radius: 28px;
-      text-decoration: none; cursor: pointer;
-      box-shadow: 0 6px 0 -1px var(--primary), 0 6px 0 1px rgba(0,0,0,1);
-      transition: all 0.2s ease-in;
-      position: relative; top: 0;
-    }
-    .btn-3d:hover {
-      top: 6px;
-      box-shadow: 0 0 0 0 var(--primary), 0 0 0 0 rgba(0,0,0,1);
-    }
-
-    .link-arrow {
-      font-size: 16px; font-weight: 700; color: var(--primary);
-      text-decoration: none; display: flex; align-items: center; gap: 6px;
-      transition: gap 0.2s;
-    }
+    .btn-3d { display: inline-flex; align-items: center; justify-content: center; width: 180px; height: 56px; font-size: 18px; font-weight: 800; color: var(--text); background: #fff; border: 2px solid #000; border-radius: 28px; text-decoration: none; cursor: pointer; box-shadow: 0 6px 0 -1px var(--primary), 0 6px 0 1px rgba(0,0,0,1); transition: all 0.2s ease-in; position: relative; top: 0; }
+    .btn-3d:hover { top: 6px; box-shadow: 0 0 0 0 var(--primary), 0 0 0 0 rgba(0,0,0,1); }
+    .link-arrow { font-size: 16px; font-weight: 700; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: gap 0.2s; }
     .link-arrow:hover { gap: 10px; }
 
-    /* Hero visual - mock cards */
-    .hero-visual {
-      display: flex; justify-content: center; align-items: center;
-      min-height: 360px;
-    }
-    .mock-dashboard {
-      width: 100%; max-width: 480px;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-      position: relative;
-    }
-    .mock-header {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 20px;
-    }
-    .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .mock-dot.r { background: #FF5F57; }
-    .mock-dot.y { background: #FEBC2E; }
-    .mock-dot.g { background: #28C840; }
-    .mock-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 16px;
-      background: #fff; border-radius: 10px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border-light);
-    }
-    .mock-color {
-      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-    }
-    .mock-label {
-      flex: 1; height: 12px; border-radius: 4px;
-      background: var(--border-light);
-    }
-    .mock-badge {
-      padding: 4px 12px; border-radius: 100px;
-      font-size: 12px; font-weight: 700; white-space: nowrap;
-    }
-    .mock-badge.blue { background: var(--card-blue); color: #1A5BC4; }
-    .mock-badge.green { background: var(--card-green); color: #1A7A3A; }
-    .mock-badge.orange { background: var(--card-orange); color: #B45309; }
-    .mock-badge.red { background: var(--card-red); color: #C53030; }
+    /* ── DEVICE FRAMES ── */
+    .device { border-radius: 20px; overflow: hidden; box-shadow: 0 12px 48px rgba(0,0,0,0.12); border: 1px solid var(--border); background: #fff; }
+    .device-bar { height: 32px; background: var(--bg-alt); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+    .device-bar .d { width: 10px; height: 10px; border-radius: 50%; }
+    .device-bar .d.r { background: #FF5F57; }
+    .device-bar .d.y { background: #FEBC2E; }
+    .device-bar .d.g { background: #28C840; }
+    .device-bar .title { flex: 1; text-align: center; font-size: 11px; font-weight: 600; color: var(--text-sub); }
+    .device-body { padding: 16px; font-size: 13px; }
 
-    .mock-float {
-      position: absolute; right: -40px; bottom: -24px;
-      background: #fff; border-radius: var(--radius-sm);
-      padding: 16px 20px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
-      border: 1px solid var(--border-light);
-    }
-    .mock-float-title { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; }
-    .mock-float-num { font-size: 28px; font-weight: 800; color: var(--primary); }
-    .mock-float-sub { font-size: 11px; color: var(--card-green); font-weight: 600; background: #EAFBEF; padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 4px; }
+    /* ── APP MOCKUP STYLES ── */
+    .app-sidebar { display: flex; gap: 0; height: 320px; }
+    .sidebar { width: 180px; background: var(--bg-alt); border-right: 1px solid var(--border-light); padding: 12px 0; flex-shrink: 0; }
+    .sidebar-item { padding: 8px 16px; font-size: 12px; font-weight: 500; color: var(--text-sub); display: flex; align-items: center; gap: 8px; cursor: default; border-radius: 0; }
+    .sidebar-item.active { background: var(--card-blue); color: #1A5BC4; font-weight: 700; }
+    .sidebar-item .si { font-size: 14px; }
+    .main-content { flex: 1; padding: 16px; overflow: hidden; }
+    .mc-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .mc-subtitle { font-size: 11px; color: var(--text-sub); margin-bottom: 12px; }
 
-    /* ═══════════════════════════════════════════
-       COMMON SECTION
-    ═══════════════════════════════════════════ */
+    /* Table mock */
+    .m-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .m-table th { text-align: left; padding: 6px 8px; font-weight: 700; color: var(--text-sub); border-bottom: 2px solid var(--border); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .m-table td { padding: 8px 8px; border-bottom: 1px solid var(--border-light); }
+    .m-table tr:hover { background: #F8F9FB; }
+    .m-badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 10px; font-weight: 700; }
+    .m-badge.ok { background: var(--card-green); color: #15803D; }
+    .m-badge.warn { background: var(--card-orange); color: #B45309; }
+    .m-badge.danger { background: var(--card-red); color: #DC2626; }
+    .m-badge.info { background: var(--card-blue); color: #1D4ED8; }
+    .m-badge.purple { background: var(--card-purple); color: #7C3AED; }
+    .m-color { width: 18px; height: 18px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px; border: 1px solid rgba(0,0,0,0.08); }
+
+    /* Stats row */
+    .stats-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .stat-box { flex: 1; background: var(--bg-alt); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 12px; }
+    .stat-box .num { font-size: 20px; font-weight: 800; }
+    .stat-box .lbl { font-size: 10px; color: var(--text-sub); }
+    .stat-box .chg { font-size: 10px; font-weight: 700; }
+    .stat-box .chg.up { color: #16A34A; }
+    .stat-box .chg.down { color: #DC2626; }
+
+    /* Search bar mock */
+    .m-search { display: flex; gap: 8px; margin-bottom: 12px; }
+    .m-search-input { flex: 1; height: 28px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 0 10px; font-size: 11px; color: var(--text-light); display: flex; align-items: center; }
+    .m-search-btn { height: 28px; padding: 0 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; }
+
+    /* Phone mockup */
+    .phone-frame { width: 260px; background: #fff; border-radius: 32px; border: 3px solid #1A1A1A; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,0.15); }
+    .phone-notch { height: 28px; background: #fff; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 4px; }
+    .phone-notch-inner { width: 80px; height: 6px; background: #1A1A1A; border-radius: 100px; }
+    .phone-body { padding: 0 12px 12px; font-size: 12px; }
+    .phone-title { font-size: 18px; font-weight: 800; padding: 8px 0 10px; }
+    .phone-card { background: var(--bg-alt); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .phone-card .info { flex: 1; }
+    .phone-card .name { font-size: 12px; font-weight: 700; }
+    .phone-card .sub { font-size: 10px; color: var(--text-sub); }
+    .phone-card .qty { font-size: 14px; font-weight: 800; text-align: right; }
+    .phone-bottom { height: 4px; margin: 8px auto 6px; width: 120px; background: #1A1A1A; border-radius: 100px; }
+
+    /* ── Hero layout ── */
+    .hero-screens { display: flex; align-items: flex-start; gap: 20px; }
+    .hero-mac { flex: 1; }
+    .hero-phone { flex-shrink: 0; margin-top: 40px; }
+
+    /* Float card */
+    .float-card { position: absolute; z-index: 10; background: #fff; border-radius: var(--radius-sm); padding: 14px 18px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); border: 1px solid var(--border-light); }
+    .float-card .fc-label { font-size: 11px; color: var(--text-sub); margin-bottom: 2px; }
+    .float-card .fc-value { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .float-card .fc-change { font-size: 10px; font-weight: 700; color: #16A34A; background: #EAFBEF; padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 4px; }
+
+    /* ── SECTIONS ── */
     section { padding: 100px 48px; }
     .section-inner { max-width: 1200px; margin: 0 auto; }
-    .section-label {
-      font-size: 14px; font-weight: 700; color: var(--primary);
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: 36px; font-weight: 800;
-      letter-spacing: -1px; line-height: 1.4;
-      margin-bottom: 12px;
-    }
-    .section-desc {
-      font-size: 18px; color: var(--text-sub);
-      line-height: 1.7; margin-bottom: 56px;
-      max-width: 560px;
-    }
+    .section-label { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.4; margin-bottom: 12px; }
+    .section-desc { font-size: 18px; color: var(--text-sub); line-height: 1.7; margin-bottom: 56px; max-width: 560px; }
     .bg-alt { background: var(--bg-alt); }
 
-    /* ═══════════════════════════════════════════
-       PROBLEM SECTION
-    ═══════════════════════════════════════════ */
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .problem-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-      position: relative; overflow: hidden;
-      transition: transform 0.2s;
-    }
+    /* ── PROBLEM ── */
+    .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .problem-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; transition: transform 0.2s; }
     .problem-card:hover { transform: translateY(-8px); }
-    .problem-card .emoji {
-      font-size: 40px; margin-bottom: 20px;
-      display: block;
-    }
-    .problem-card h3 {
-      font-size: 18px; font-weight: 700;
-      margin-bottom: 10px; line-height: 1.5;
-    }
-    .problem-card p {
-      font-size: 14px; color: var(--text-sub); line-height: 1.7;
-    }
+    .problem-card .emoji { font-size: 40px; margin-bottom: 20px; display: block; }
+    .problem-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
+    .problem-card p { font-size: 14px; color: var(--text-sub); line-height: 1.7; }
 
-    /* ═══════════════════════════════════════════
-       FEATURE SECTION
-    ═══════════════════════════════════════════ */
-    .feature-row-1 {
-      display: grid; grid-template-columns: 1fr; gap: 16px;
-      margin-bottom: 16px;
-    }
-    .feature-row-2 {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      margin-bottom: 16px;
-    }
-    .feature-row-3 {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
-    }
-    .feature-card {
-      border-radius: var(--radius); padding: 36px 32px;
-      transition: transform 0.2s; overflow: hidden;
-      position: relative;
-    }
+    /* ── FEATURES ── */
+    .feature-row-1 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+    .feature-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .feature-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .feature-card { border-radius: var(--radius); padding: 36px 32px; transition: transform 0.2s; overflow: hidden; position: relative; min-height: 200px; }
     .feature-card:hover { transform: translateY(-8px); }
-    .feature-card .tag {
-      display: inline-block;
-      font-size: 13px; font-weight: 700;
-      padding: 4px 14px; border-radius: 100px;
-      margin-bottom: 16px;
-    }
-    .feature-card h3 {
-      font-size: 22px; font-weight: 800;
-      margin-bottom: 10px; line-height: 1.4;
-    }
-    .feature-card p {
-      font-size: 15px; line-height: 1.7;
-      color: rgba(0,0,0,0.6);
-    }
+    .feature-card .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 14px; border-radius: 100px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; line-height: 1.4; }
+    .feature-card p { font-size: 15px; line-height: 1.7; color: rgba(0,0,0,0.6); }
+    .feature-card .feat-mock { margin-top: 24px; }
 
     .fc-blue { background: var(--card-blue); }
     .fc-blue .tag { background: #B6DAFF; color: #1A5BC4; }
@@ -301,159 +180,81 @@
     .fc-purple { background: var(--card-purple); }
     .fc-purple .tag { background: #D4BFFF; color: #6B21A8; }
 
-    /* ═══════════════════════════════════════════
-       PLATFORM SECTION
-    ═══════════════════════════════════════════ */
-    .platform-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 16px; max-width: 800px; margin: 0 auto;
-    }
-    .platform-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 28px;
-      text-align: center;
-      transition: transform 0.2s;
-    }
-    .platform-card:hover { transform: translateY(-8px); }
-    .platform-card .icon {
-      font-size: 48px; margin-bottom: 16px; display: block;
-    }
-    .platform-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .platform-card p { font-size: 14px; color: var(--text-sub); }
+    /* Feature mini table */
+    .feat-table { width: 100%; font-size: 11px; border-collapse: collapse; background: rgba(255,255,255,0.7); border-radius: 10px; overflow: hidden; }
+    .feat-table th { text-align: left; padding: 6px 10px; font-size: 10px; font-weight: 700; color: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .feat-table td { padding: 6px 10px; border-bottom: 1px solid rgba(0,0,0,0.05); }
 
-    /* ═══════════════════════════════════════════
-       DARK SECTION (Trust)
-    ═══════════════════════════════════════════ */
-    .trust-section {
-      background: linear-gradient(180deg, #000 0%, #00205F 100%);
-      color: #fff;
-    }
+    /* ── PLATFORMS ── */
+    .platform-showcase { display: flex; align-items: flex-end; justify-content: center; gap: 32px; margin-top: 48px; }
+    .plat-mac { width: 520px; }
+    .plat-ipad { width: 320px; }
+    .plat-phone { width: 180px; }
+    .plat-label { text-align: center; font-size: 14px; font-weight: 700; margin-top: 12px; color: var(--text-sub); }
+
+    /* iPad frame */
+    .ipad-frame { border-radius: 20px; border: 3px solid #1A1A1A; overflow: hidden; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .ipad-bar { height: 24px; background: var(--bg-alt); border-bottom: 1px solid var(--border-light); }
+    .ipad-body { padding: 10px; font-size: 11px; }
+
+    /* Phone small */
+    .phone-sm { width: 100%; border-radius: 24px; border: 3px solid #1A1A1A; overflow: hidden; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .phone-sm .phone-notch { height: 20px; }
+    .phone-sm .phone-notch-inner { width: 60px; height: 5px; }
+    .phone-sm .phone-body { padding: 0 8px 8px; font-size: 10px; }
+    .phone-sm .phone-title { font-size: 14px; padding: 4px 0 6px; }
+    .phone-sm .phone-card { padding: 6px 8px; margin-bottom: 4px; }
+    .phone-sm .phone-card .name { font-size: 10px; }
+    .phone-sm .phone-card .sub { font-size: 9px; }
+    .phone-sm .phone-card .qty { font-size: 12px; }
+    .phone-sm .phone-bottom { margin: 4px auto 4px; width: 80px; height: 3px; }
+
+    /* ── TRUST ── */
+    .trust-section { background: linear-gradient(180deg, #000 0%, #00205F 100%); color: #fff; }
     .trust-section .section-label { color: var(--primary-light); }
     .trust-section .section-desc { color: rgba(255,255,255,0.6); }
-    .trust-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .trust-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      transition: background 0.2s;
-    }
+    .trust-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .trust-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 28px 24px; transition: background 0.2s; }
     .trust-card:hover { background: rgba(255,255,255,0.1); }
     .trust-card .icon { font-size: 28px; margin-bottom: 14px; display: block; }
     .trust-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
     .trust-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
 
-    /* ═══════════════════════════════════════════
-       PRICING
-    ═══════════════════════════════════════════ */
-    .pricing-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; max-width: 700px; margin: 0 auto;
-    }
-    .price-card {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 40px 32px;
-      position: relative; transition: transform 0.2s;
-    }
+    /* ── PRICING ── */
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin: 0 auto; }
+    .price-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; position: relative; transition: transform 0.2s; }
     .price-card:hover { transform: translateY(-8px); }
-    .price-card.featured {
-      border: 2px solid var(--primary);
-      box-shadow: 0 4px 24px rgba(44, 116, 255, 0.15);
-    }
-    .price-card.featured::before {
-      content: '추천';
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-      background: var(--primary); color: #fff;
-      font-size: 12px; font-weight: 800;
-      padding: 4px 18px; border-radius: 100px;
-    }
+    .price-card.featured { border: 2px solid var(--primary); box-shadow: 0 4px 24px rgba(44,116,255,0.15); }
+    .price-card.featured::before { content: '추천'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 18px; border-radius: 100px; }
     .price-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
     .price-amount { font-size: 36px; font-weight: 900; margin: 16px 0 2px; }
     .price-period { font-size: 14px; color: var(--text-sub); margin-bottom: 28px; }
     .price-features { list-style: none; }
-    .price-features li {
-      font-size: 14px; color: var(--text-sub);
-      padding: 10px 0;
-      border-top: 1px solid var(--border-light);
-      display: flex; align-items: center; gap: 8px;
-    }
-    .price-features li::before {
-      content: '✓'; color: var(--primary); font-weight: 800;
-    }
+    .price-features li { font-size: 14px; color: var(--text-sub); padding: 10px 0; border-top: 1px solid var(--border-light); display: flex; align-items: center; gap: 8px; }
+    .price-features li::before { content: '✓'; color: var(--primary); font-weight: 800; }
 
-    /* ═══════════════════════════════════════════
-       CTA BOTTOM
-    ═══════════════════════════════════════════ */
-    .cta-bottom {
-      text-align: center;
-      padding: 100px 48px;
-    }
-    .cta-bottom h2 {
-      font-size: 36px; font-weight: 800;
-      letter-spacing: -1px; margin-bottom: 12px;
-    }
-    .cta-bottom p {
-      font-size: 16px; color: var(--text-sub);
-      margin-bottom: 40px;
-    }
-    .btn-gradient {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      width: 268px; height: 56px;
-      background: var(--primary-gradient);
-      color: #fff; font-size: 18px; font-weight: 800;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      box-shadow: 0 4px 16px rgba(44, 116, 255, 0.3);
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .btn-gradient:hover {
-      box-shadow: 0 6px 24px rgba(44, 116, 255, 0.45);
-      transform: translateY(-2px);
-    }
+    /* ── CTA ── */
+    .cta-bottom { text-align: center; padding: 100px 48px; }
+    .cta-bottom h2 { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+    .cta-bottom p { font-size: 16px; color: var(--text-sub); margin-bottom: 40px; }
+    .btn-gradient { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 268px; height: 56px; background: var(--primary-gradient); color: #fff; font-size: 18px; font-weight: 800; border-radius: var(--radius-sm); text-decoration: none; box-shadow: 0 4px 16px rgba(44,116,255,0.3); transition: box-shadow 0.2s, transform 0.2s; }
+    .btn-gradient:hover { box-shadow: 0 6px 24px rgba(44,116,255,0.45); transform: translateY(-2px); }
 
-    /* ═══════════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════════ */
-    footer {
-      background: var(--border-light);
-      padding: 48px 48px 32px;
-    }
-    .footer-inner {
-      max-width: 1200px; margin: 0 auto;
-    }
-    .footer-top {
-      display: flex; justify-content: space-between;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-    }
-    .footer-logo { font-size: 20px; font-weight: 900; color: var(--text); }
+    /* ── FOOTER ── */
+    footer { background: var(--border-light); padding: 48px 48px 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; padding-bottom: 32px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .footer-logo { font-size: 20px; font-weight: 900; }
     .footer-logo span { color: var(--primary); }
     .footer-cols { display: flex; gap: 64px; }
-    .footer-col h4 {
-      font-size: 13px; font-weight: 700; color: var(--text);
-      margin-bottom: 12px;
-    }
-    .footer-col a {
-      display: block; font-size: 13px; font-weight: 500;
-      color: var(--text-sub); text-decoration: none;
-      margin-bottom: 8px; transition: color 0.2s;
-    }
+    .footer-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+    .footer-col a { display: block; font-size: 13px; font-weight: 500; color: var(--text-sub); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
     .footer-col a:hover { color: var(--primary); }
-    .footer-bottom {
-      display: flex; justify-content: space-between; align-items: flex-end;
-    }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
     .footer-info { font-size: 12px; color: var(--text-light); line-height: 1.8; }
     .footer-copy { font-size: 12px; color: var(--text-light); }
 
-    /* ═══════════════════════════════════════════
-       RESPONSIVE
-    ═══════════════════════════════════════════ */
+    /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
       .hero { flex-direction: column; padding: 120px 24px 60px; gap: 40px; }
       .hero h1 { font-size: 36px; }
@@ -468,18 +269,17 @@
       .feature-row-2 { grid-template-columns: 1fr; }
       .feature-row-3 { grid-template-columns: 1fr; }
       .trust-grid { grid-template-columns: 1fr; }
-      .platform-grid { grid-template-columns: 1fr; }
       .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
       .footer-top { flex-direction: column; gap: 32px; }
       .footer-cols { flex-direction: column; gap: 24px; }
       .footer-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
       .cta-bottom { padding: 72px 24px; }
       .cta-bottom h2 { font-size: 28px; }
-      .mock-float { display: none; }
-    }
-
-    @media (min-width: 1025px) {
-      .mobile-only { display: none; }
+      .platform-showcase { flex-direction: column; align-items: center; gap: 24px; }
+      .plat-mac { width: 100%; max-width: 480px; }
+      .plat-ipad { width: 100%; max-width: 320px; }
+      .plat-phone { width: 180px; }
+      .feat-mock { display: none; }
     }
   </style>
 </head>
@@ -502,51 +302,126 @@
 <!-- ══════════ HERO ══════════ -->
 <section class="hero">
   <div class="hero-text">
-    <h1>
-      입고부터 출고까지<br>
-      <span class="gradient-text">하나로 끝나는 재고관리</span>
-    </h1>
-    <p>
-      엑셀, 노션, 수기 장부를 따로 쓰고 계신가요?<br>
-      Inslot에서 입고·출고·재고현황·발주서를<br>
-      한 곳에서 관리하세요.
-    </p>
+    <h1>입고부터 출고까지<br><span class="grad">하나로 끝나는 재고관리</span></h1>
+    <p>엑셀, 노션, 수기 장부를 따로 쓰고 계신가요?<br>Inslot에서 입고·출고·재고현황·발주서를<br>한 곳에서 관리하세요.</p>
     <div class="hero-cta">
       <a href="#download" class="btn-3d">App Store</a>
       <a href="#features" class="link-arrow">기능 살펴보기 →</a>
     </div>
   </div>
   <div class="hero-visual">
-    <div class="mock-dashboard">
-      <div class="mock-header">
-        <div class="mock-dot r"></div>
-        <div class="mock-dot y"></div>
-        <div class="mock-dot g"></div>
+    <div class="hero-screens">
+      <!-- Mac mockup -->
+      <div class="hero-mac">
+        <div class="device">
+          <div class="device-bar">
+            <div class="d r"></div><div class="d y"></div><div class="d g"></div>
+            <div class="title">Inslot — 재고 현황</div>
+          </div>
+          <div class="app-sidebar">
+            <div class="sidebar">
+              <div class="sidebar-item active"><span class="si">📦</span> 재고 현황</div>
+              <div class="sidebar-item"><span class="si">📥</span> 입고 관리</div>
+              <div class="sidebar-item"><span class="si">📤</span> 출고 관리</div>
+              <div class="sidebar-item"><span class="si">📋</span> 발주서</div>
+              <div class="sidebar-item"><span class="si">🏷️</span> 상품 관리</div>
+              <div class="sidebar-item"><span class="si">🔗</span> 플랫폼</div>
+            </div>
+            <div class="main-content">
+              <div class="stats-row">
+                <div class="stat-box">
+                  <div class="num">2,847</div>
+                  <div class="lbl">총 재고</div>
+                  <div class="chg up">▲ 12.5%</div>
+                </div>
+                <div class="stat-box">
+                  <div class="num">156</div>
+                  <div class="lbl">금일 입고</div>
+                  <div class="chg up">▲ 8건</div>
+                </div>
+                <div class="stat-box">
+                  <div class="num">89</div>
+                  <div class="lbl">금일 출고</div>
+                  <div class="chg down">▼ 3건</div>
+                </div>
+              </div>
+              <div class="m-search">
+                <div class="m-search-input">🔍 상품명 또는 SKU 검색...</div>
+                <div class="m-search-btn">검색</div>
+              </div>
+              <table class="m-table">
+                <thead>
+                  <tr><th>상품명</th><th>색상</th><th>사이즈</th><th>수량</th><th>상태</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>오버핏 코튼 티셔츠</td>
+                    <td><span class="m-color" style="background:#1A1A1A"></span>블랙</td>
+                    <td>M</td>
+                    <td style="font-weight:700;">245</td>
+                    <td><span class="m-badge ok">충분</span></td>
+                  </tr>
+                  <tr>
+                    <td>오버핏 코튼 티셔츠</td>
+                    <td><span class="m-color" style="background:#F5F5F5;border-color:#ccc"></span>화이트</td>
+                    <td>L</td>
+                    <td style="font-weight:700;">38</td>
+                    <td><span class="m-badge warn">부족</span></td>
+                  </tr>
+                  <tr>
+                    <td>슬림핏 데님 팬츠</td>
+                    <td><span class="m-color" style="background:#4A6FA5"></span>인디고</td>
+                    <td>32</td>
+                    <td style="font-weight:700;">0</td>
+                    <td><span class="m-badge danger">품절</span></td>
+                  </tr>
+                  <tr>
+                    <td>캐시미어 니트</td>
+                    <td><span class="m-color" style="background:#C4A882"></span>베이지</td>
+                    <td>F</td>
+                    <td style="font-weight:700;">127</td>
+                    <td><span class="m-badge ok">충분</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="mock-row">
-        <div class="mock-color" style="background:#2C74FF;"></div>
-        <div class="mock-label" style="width:60%;"></div>
-        <span class="mock-badge blue">입고 완료</span>
-      </div>
-      <div class="mock-row">
-        <div class="mock-color" style="background:#28C840;"></div>
-        <div class="mock-label" style="width:45%;"></div>
-        <span class="mock-badge green">재고 충분</span>
-      </div>
-      <div class="mock-row">
-        <div class="mock-color" style="background:#FF9500;"></div>
-        <div class="mock-label" style="width:55%;"></div>
-        <span class="mock-badge orange">재고 부족</span>
-      </div>
-      <div class="mock-row">
-        <div class="mock-color" style="background:#FF3B30;"></div>
-        <div class="mock-label" style="width:40%;"></div>
-        <span class="mock-badge red">품절</span>
-      </div>
-      <div class="mock-float">
-        <div class="mock-float-title">총 재고</div>
-        <div class="mock-float-num">2,847</div>
-        <div class="mock-float-sub">▲ 12.5%</div>
+      <!-- Phone mockup -->
+      <div class="hero-phone">
+        <div class="phone-frame">
+          <div class="phone-notch"><div class="phone-notch-inner"></div></div>
+          <div class="phone-body">
+            <div class="phone-title">재고 현황</div>
+            <div class="phone-card">
+              <div class="m-color" style="background:#1A1A1A;width:28px;height:28px;border-radius:6px;flex-shrink:0;"></div>
+              <div class="info"><div class="name">오버핏 코튼 티셔츠</div><div class="sub">블랙 · M</div></div>
+              <div class="qty">245</div>
+            </div>
+            <div class="phone-card">
+              <div class="m-color" style="background:#F5F5F5;width:28px;height:28px;border-radius:6px;flex-shrink:0;border:1px solid #ddd;"></div>
+              <div class="info"><div class="name">오버핏 코튼 티셔츠</div><div class="sub">화이트 · L</div></div>
+              <div class="qty" style="color:#B45309;">38</div>
+            </div>
+            <div class="phone-card">
+              <div class="m-color" style="background:#4A6FA5;width:28px;height:28px;border-radius:6px;flex-shrink:0;"></div>
+              <div class="info"><div class="name">슬림핏 데님 팬츠</div><div class="sub">인디고 · 32</div></div>
+              <div class="qty" style="color:#DC2626;">0</div>
+            </div>
+            <div class="phone-card">
+              <div class="m-color" style="background:#C4A882;width:28px;height:28px;border-radius:6px;flex-shrink:0;"></div>
+              <div class="info"><div class="name">캐시미어 니트</div><div class="sub">베이지 · F</div></div>
+              <div class="qty">127</div>
+            </div>
+            <div class="phone-card">
+              <div class="m-color" style="background:#8B4513;width:28px;height:28px;border-radius:6px;flex-shrink:0;"></div>
+              <div class="info"><div class="name">레더 크로스백</div><div class="sub">브라운 · F</div></div>
+              <div class="qty">52</div>
+            </div>
+            <div class="phone-bottom"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -558,7 +433,6 @@
     <p class="section-label">Problem</p>
     <h2 class="section-title">이 루틴, 익숙하지 않나요?</h2>
     <p class="section-desc">수작업 재고관리가 만드는 보이지 않는 비용들.</p>
-
     <div class="problem-grid">
       <div class="problem-card">
         <span class="emoji">📊</span>
@@ -586,40 +460,105 @@
     <h2 class="section-title">올인원 재고관리, Inslot</h2>
     <p class="section-desc">입고부터 출고, 발주서까지. 재고관리에 필요한 모든 것이 하나의 앱 안에.</p>
 
+    <!-- 재고 현황 (풀) -->
     <div class="feature-row-1">
-      <div class="feature-card fc-blue">
-        <span class="tag">핵심 기능</span>
-        <h3>실시간 재고 현황</h3>
-        <p>상품별·옵션별 재고 수량을 한눈에. 부족 재고 알림으로 품절 사고를 예방하세요.</p>
+      <div class="feature-card fc-blue" style="display:flex;gap:32px;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;min-width:240px;">
+          <span class="tag">핵심 기능</span>
+          <h3>실시간 재고 현황</h3>
+          <p>상품별·옵션별 재고 수량을 한눈에. 부족 재고 알림으로 품절 사고를 예방하세요.</p>
+        </div>
+        <div class="feat-mock" style="flex:1;min-width:300px;">
+          <table class="feat-table">
+            <thead><tr><th>상품</th><th>옵션</th><th>재고</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>리넨 셔츠</td><td>스카이블루 / M</td><td><b>312</b></td><td><span class="m-badge ok">충분</span></td></tr>
+              <tr><td>리넨 셔츠</td><td>화이트 / L</td><td><b>24</b></td><td><span class="m-badge warn">부족</span></td></tr>
+              <tr><td>와이드 슬랙스</td><td>차콜 / 30</td><td><b>0</b></td><td><span class="m-badge danger">품절</span></td></tr>
+              <tr><td>코튼 후디</td><td>네이비 / XL</td><td><b>89</b></td><td><span class="m-badge ok">충분</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
+
+    <!-- 입고 / 출고 -->
     <div class="feature-row-2">
       <div class="feature-card fc-cobalt">
         <span class="tag">입고</span>
         <h3>단건 & 대량 입고</h3>
-        <p>직접 입력은 물론, CSV 파일로 수백 건을 한 번에 입고 처리. 이력은 자동으로 기록됩니다.</p>
+        <p>직접 입력은 물론, CSV 파일로 수백 건을 한 번에 입고. 이력은 자동으로 기록됩니다.</p>
+        <div class="feat-mock">
+          <table class="feat-table">
+            <thead><tr><th>날짜</th><th>상품</th><th>수량</th></tr></thead>
+            <tbody>
+              <tr><td>05.14</td><td>오버핏 티셔츠 블랙 M</td><td style="color:#3B3FC4;font-weight:700;">+120</td></tr>
+              <tr><td>05.14</td><td>리넨 셔츠 스카이블루 L</td><td style="color:#3B3FC4;font-weight:700;">+80</td></tr>
+              <tr><td>05.13</td><td>캐시미어 니트 베이지 F</td><td style="color:#3B3FC4;font-weight:700;">+50</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="feature-card fc-orange">
         <span class="tag">출고</span>
         <h3>출고 처리 & 이력</h3>
-        <p>플랫폼별 출고 처리. 바코드 스캔으로 더 빠르게 출고하고, 모든 이력을 추적하세요.</p>
+        <p>플랫폼별 출고 처리와 이력 조회. 바코드 스캔으로 더 빠르게 출고하세요.</p>
+        <div class="feat-mock">
+          <table class="feat-table">
+            <thead><tr><th>날짜</th><th>플랫폼</th><th>수량</th></tr></thead>
+            <tbody>
+              <tr><td>05.14</td><td><span class="m-badge" style="background:#FFD4BF;color:#B45309;">쿠팡</span></td><td style="font-weight:700;">-45</td></tr>
+              <tr><td>05.14</td><td><span class="m-badge" style="background:#D0F4D8;color:#15803D;">네이버</span></td><td style="font-weight:700;">-28</td></tr>
+              <tr><td>05.13</td><td><span class="m-badge" style="background:#DFE2FF;color:#3B3FC4;">자사몰</span></td><td style="font-weight:700;">-16</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
+
+    <!-- 발주서 / 상품 / 플랫폼 -->
     <div class="feature-row-3">
       <div class="feature-card fc-red">
         <span class="tag">발주</span>
         <h3>발주서 자동 생성</h3>
         <p>부족 재고를 기반으로 발주서를 자동 생성하고 CSV로 내보낼 수 있습니다.</p>
+        <div class="feat-mock">
+          <table class="feat-table">
+            <thead><tr><th>상품</th><th>발주량</th></tr></thead>
+            <tbody>
+              <tr><td>리넨 셔츠 화이트 L</td><td style="color:#DC2626;font-weight:700;">100</td></tr>
+              <tr><td>와이드 슬랙스 차콜 30</td><td style="color:#DC2626;font-weight:700;">80</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="feature-card fc-green">
         <span class="tag">상품</span>
         <h3>상품·옵션 관리</h3>
         <p>상품명, 색상, 사이즈를 체계적으로 등록. SKU가 자동 생성됩니다.</p>
+        <div class="feat-mock">
+          <table class="feat-table">
+            <thead><tr><th>SKU</th><th>상품</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:monospace;font-size:10px;">OFT-BK-M</td><td>오버핏 티셔츠 블랙 M</td></tr>
+              <tr><td style="font-family:monospace;font-size:10px;">LNS-SB-L</td><td>리넨 셔츠 스카이블루 L</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="feature-card fc-purple">
         <span class="tag">연동</span>
         <h3>멀티 플랫폼 매핑</h3>
-        <p>쿠팡, 네이버, 자사몰 등 여러 채널의 상품명을 하나의 SKU로 연결합니다.</p>
+        <p>여러 채널의 상품명을 하나의 SKU로 연결합니다.</p>
+        <div class="feat-mock">
+          <table class="feat-table">
+            <thead><tr><th>플랫폼</th><th>상품명</th></tr></thead>
+            <tbody>
+              <tr><td><span class="m-badge purple">쿠팡</span></td><td style="font-size:10px;">[당일발송] 오버핏 반팔티</td></tr>
+              <tr><td><span class="m-badge purple">네이버</span></td><td style="font-size:10px;">남녀공용 오버핏 코튼티</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -630,24 +569,82 @@
   <div class="section-inner" style="text-align:center;">
     <p class="section-label">Platforms</p>
     <h2 class="section-title">어디서든, 같은 데이터로</h2>
-    <p class="section-desc" style="margin-left:auto;margin-right:auto;">
-      iPhone, iPad, Mac 모든 기기에서 실시간 동기화.<br>사무실에서도, 창고에서도, 이동 중에도.
-    </p>
-    <div class="platform-grid">
-      <div class="platform-card">
-        <span class="icon">📱</span>
-        <h3>iPhone</h3>
-        <p>이동 중 빠른 재고 확인</p>
+    <p class="section-desc" style="margin-left:auto;margin-right:auto;">iPhone, iPad, Mac 모든 기기에서 실시간 동기화.<br>사무실에서도, 창고에서도, 이동 중에도.</p>
+
+    <div class="platform-showcase">
+      <!-- Mac -->
+      <div class="plat-mac">
+        <div class="device">
+          <div class="device-bar">
+            <div class="d r"></div><div class="d y"></div><div class="d g"></div>
+            <div class="title">Inslot — 입고 관리</div>
+          </div>
+          <div class="device-body">
+            <div style="font-size:14px;font-weight:800;margin-bottom:8px;">입고 관리</div>
+            <table class="m-table">
+              <thead><tr><th>날짜</th><th>상품</th><th>색상</th><th>수량</th><th>방법</th></tr></thead>
+              <tbody>
+                <tr><td>2025.05.14</td><td>코튼 후디</td><td>네이비</td><td style="color:#1D4ED8;font-weight:700;">+200</td><td><span class="m-badge info">CSV 입고</span></td></tr>
+                <tr><td>2025.05.14</td><td>리넨 셔츠</td><td>스카이블루</td><td style="color:#1D4ED8;font-weight:700;">+80</td><td><span class="m-badge info">직접 입력</span></td></tr>
+                <tr><td>2025.05.13</td><td>오버핏 티셔츠</td><td>블랙</td><td style="color:#1D4ED8;font-weight:700;">+120</td><td><span class="m-badge info">CSV 입고</span></td></tr>
+                <tr><td>2025.05.13</td><td>와이드 슬랙스</td><td>차콜</td><td style="color:#1D4ED8;font-weight:700;">+60</td><td><span class="m-badge info">직접 입력</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="plat-label">Mac</div>
       </div>
-      <div class="platform-card">
-        <span class="icon">📋</span>
-        <h3>iPad</h3>
-        <p>창고에서 대량 입출고 처리</p>
+
+      <!-- iPad -->
+      <div class="plat-ipad">
+        <div class="ipad-frame">
+          <div class="ipad-bar"></div>
+          <div class="ipad-body">
+            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">출고 관리</div>
+            <table class="m-table" style="font-size:10px;">
+              <thead><tr><th>날짜</th><th>상품</th><th>수량</th><th>플랫폼</th></tr></thead>
+              <tbody>
+                <tr><td>05.14</td><td>코튼 후디 네이비</td><td>-15</td><td><span class="m-badge" style="background:#FFE8DB;color:#B45309;font-size:9px;">쿠팡</span></td></tr>
+                <tr><td>05.14</td><td>리넨 셔츠 화이트</td><td>-8</td><td><span class="m-badge" style="background:#D0F4D8;color:#15803D;font-size:9px;">네이버</span></td></tr>
+                <tr><td>05.13</td><td>오버핏 티셔츠 블랙</td><td>-22</td><td><span class="m-badge" style="background:#DFE2FF;color:#3B3FC4;font-size:9px;">자사몰</span></td></tr>
+                <tr><td>05.13</td><td>캐시미어 니트</td><td>-5</td><td><span class="m-badge" style="background:#FFE8DB;color:#B45309;font-size:9px;">쿠팡</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="plat-label">iPad</div>
       </div>
-      <div class="platform-card">
-        <span class="icon">💻</span>
-        <h3>Mac</h3>
-        <p>사무실에서 전체 재고 관리</p>
+
+      <!-- iPhone -->
+      <div class="plat-phone">
+        <div class="phone-sm">
+          <div class="phone-notch"><div class="phone-notch-inner"></div></div>
+          <div class="phone-body">
+            <div class="phone-title">재고</div>
+            <div class="phone-card">
+              <div style="width:20px;height:20px;border-radius:4px;background:#1A1A1A;flex-shrink:0;"></div>
+              <div class="info"><div class="name">코튼 후디</div><div class="sub">네이비 · XL</div></div>
+              <div class="qty" style="font-size:11px;">89</div>
+            </div>
+            <div class="phone-card">
+              <div style="width:20px;height:20px;border-radius:4px;background:#87CEEB;flex-shrink:0;"></div>
+              <div class="info"><div class="name">리넨 셔츠</div><div class="sub">스카이블루 · M</div></div>
+              <div class="qty" style="font-size:11px;">312</div>
+            </div>
+            <div class="phone-card">
+              <div style="width:20px;height:20px;border-radius:4px;background:#C4A882;flex-shrink:0;"></div>
+              <div class="info"><div class="name">캐시미어 니트</div><div class="sub">베이지 · F</div></div>
+              <div class="qty" style="font-size:11px;">127</div>
+            </div>
+            <div class="phone-card">
+              <div style="width:20px;height:20px;border-radius:4px;background:#4A6FA5;flex-shrink:0;"></div>
+              <div class="info"><div class="name">데님 팬츠</div><div class="sub">인디고 · 32</div></div>
+              <div class="qty" style="font-size:11px;color:#DC2626;">0</div>
+            </div>
+            <div class="phone-bottom"></div>
+          </div>
+        </div>
+        <div class="plat-label">iPhone</div>
       </div>
     </div>
   </div>
@@ -660,36 +657,12 @@
     <h2 class="section-title" style="color:#fff;">안전하고 신뢰할 수 있는 데이터 관리</h2>
     <p class="section-desc">소중한 비즈니스 데이터를 강력한 보안으로 보호합니다.</p>
     <div class="trust-grid">
-      <div class="trust-card">
-        <span class="icon">🔐</span>
-        <h3>전송 구간 암호화</h3>
-        <p>모든 데이터는 TLS/SSL로 암호화되어 전송됩니다.</p>
-      </div>
-      <div class="trust-card">
-        <span class="icon">🛡️</span>
-        <h3>Firebase 보안 규칙</h3>
-        <p>사용자 본인의 데이터에만 접근 가능하도록 엄격하게 제한합니다.</p>
-      </div>
-      <div class="trust-card">
-        <span class="icon">☁️</span>
-        <h3>클라우드 백업</h3>
-        <p>Google Cloud 인프라 위에서 안전하게 보관되며, 기기를 바꿔도 데이터는 그대로.</p>
-      </div>
-      <div class="trust-card">
-        <span class="icon">🔑</span>
-        <h3>안전한 인증</h3>
-        <p>Google, Apple 소셜 로그인. 비밀번호는 해시 처리되어 저장됩니다.</p>
-      </div>
-      <div class="trust-card">
-        <span class="icon">⚙️</span>
-        <h3>서버 측 검증</h3>
-        <p>구독 결제는 Cloud Functions에서 서버 측으로만 처리하여 조작을 방지합니다.</p>
-      </div>
-      <div class="trust-card">
-        <span class="icon">📱</span>
-        <h3>Apple 생태계</h3>
-        <p>App Store 심사를 통과한 앱. Apple의 보안 가이드라인을 준수합니다.</p>
-      </div>
+      <div class="trust-card"><span class="icon">🔐</span><h3>전송 구간 암호화</h3><p>모든 데이터는 TLS/SSL로 암호화되어 전송됩니다.</p></div>
+      <div class="trust-card"><span class="icon">🛡️</span><h3>Firebase 보안 규칙</h3><p>사용자 본인의 데이터에만 접근 가능하도록 엄격하게 제한합니다.</p></div>
+      <div class="trust-card"><span class="icon">☁️</span><h3>클라우드 백업</h3><p>Google Cloud 인프라 위에서 안전하게 보관. 기기를 바꿔도 데이터는 그대로.</p></div>
+      <div class="trust-card"><span class="icon">🔑</span><h3>안전한 인증</h3><p>Google, Apple 소셜 로그인. 비밀번호는 해시 처리되어 저장됩니다.</p></div>
+      <div class="trust-card"><span class="icon">⚙️</span><h3>서버 측 검증</h3><p>구독 결제는 Cloud Functions에서 서버 측으로만 처리하여 조작을 방지합니다.</p></div>
+      <div class="trust-card"><span class="icon">📱</span><h3>Apple 생태계</h3><p>App Store 심사를 통과한 앱. Apple의 보안 가이드라인을 준수합니다.</p></div>
     </div>
   </div>
 </section>
@@ -728,7 +701,7 @@
   </div>
 </section>
 
-<!-- ══════════ CTA BOTTOM ══════════ -->
+<!-- ══════════ CTA ══════════ -->
 <section class="cta-bottom" id="download">
   <h2>지금 바로 무료로 시작하세요</h2>
   <p>회원 가입만으로 바로 사용할 수 있어요.</p>
@@ -758,9 +731,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-info">
-        이메일: inslot.app@gmail.com
-      </div>
+      <div class="footer-info">이메일: inslot.app@gmail.com</div>
       <div class="footer-copy">&copy; 2025 Inslot. All rights reserved.</div>
     </div>
   </div>
