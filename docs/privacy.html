@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 — Inslot</title>
+  <meta name="description" content="Inslot 앱의 개인정보처리방침입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #5B5EF4;
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+    }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 800px; margin: 0 auto;
+      padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 22px; font-weight: 900; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--text-secondary);
+      text-decoration: none; margin-left: 28px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* ── Content ── */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+    .content h1 {
+      font-size: 36px; font-weight: 900;
+      letter-spacing: -1px; margin-bottom: 8px;
+    }
+    .updated {
+      font-size: 14px; color: var(--text-secondary);
+      margin-bottom: 48px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      font-size: 20px; font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    .section h3 {
+      font-size: 16px; font-weight: 700;
+      margin: 20px 0 8px;
+    }
+    .section p, .section li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .section ul, .section ol {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    .section li { margin-bottom: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+    td { color: var(--text-secondary); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 640px) {
+      .content { padding: 100px 16px 60px; }
+      .section { padding: 24px 20px; }
+      .content h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Inslot</a>
+    <div class="nav-links">
+      <a href="index.html">홈</a>
+    </div>
+  </div>
+</nav>
+
+<div class="content">
+
+  <h1>개인정보처리방침</h1>
+  <p class="updated">시행일: 2025년 5월 14일 &nbsp;|&nbsp; 최종 수정일: 2025년 5월 14일</p>
+
+  <!-- 1 -->
+  <div class="section">
+    <h2>1. 개인정보의 수집 항목 및 수집 방법</h2>
+    <p>Inslot(이하 "앱")은 서비스 제공을 위해 아래와 같은 개인정보를 수집합니다.</p>
+
+    <table>
+      <thead>
+        <tr><th>수집 항목</th><th>수집 목적</th><th>수집 방법</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>이메일 주소</td><td>회원 가입 및 로그인, 고객 문의 응대</td><td>회원가입 시 직접 입력 또는 소셜 로그인(Google, Apple)</td></tr>
+        <tr><td>프로필 이름</td><td>앱 내 사용자 표시</td><td>소셜 로그인 제공 정보</td></tr>
+        <tr><td>구독 결제 정보</td><td>유료 구독(Pro) 상태 확인</td><td>Apple App Store를 통한 자동 수집</td></tr>
+        <tr><td>재고·입출고 데이터</td><td>서비스 핵심 기능 제공</td><td>사용자가 앱 내에서 직접 입력</td></tr>
+      </tbody>
+    </table>
+    <p>앱은 사용자가 직접 입력하지 않는 민감정보(주민등록번호, 금융정보 등)를 수집하지 않습니다.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <h2>2. 개인정보의 이용 목적</h2>
+    <ul>
+      <li>회원 식별 및 로그인 인증</li>
+      <li>재고관리 서비스(입고·출고·재고 현황·발주서) 제공</li>
+      <li>유료 구독 상태 확인 및 기능 제한 관리</li>
+      <li>서비스 개선을 위한 익명화된 사용 통계 분석</li>
+      <li>고객 문의 응대 및 공지 전달</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <h2>3. 개인정보의 보유 및 이용 기간</h2>
+    <p>회원 탈퇴 시 개인정보는 지체 없이 파기합니다. 단, 관계 법령에 따라 보존이 필요한 경우 아래 기간 동안 보관합니다.</p>
+    <table>
+      <thead>
+        <tr><th>보존 항목</th><th>보존 기간</th><th>근거 법령</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>계약 또는 청약 철회에 관한 기록</td><td>5년</td><td>전자상거래법</td></tr>
+        <tr><td>대금 결제 및 재화 공급에 관한 기록</td><td>5년</td><td>전자상거래법</td></tr>
+        <tr><td>소비자 불만 또는 분쟁 처리에 관한 기록</td><td>3년</td><td>전자상거래법</td></tr>
+        <tr><td>접속 기록</td><td>3개월</td><td>통신비밀보호법</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4 -->
+  <div class="section">
+    <h2>4. 개인정보의 제3자 제공</h2>
+    <p>앱은 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만, 아래의 경우에는 예외로 합니다.</p>
+    <ul>
+      <li>이용자가 사전에 동의한 경우</li>
+      <li>법령에 의하여 요구되는 경우</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="section">
+    <h2>5. 개인정보 처리 위탁</h2>
+    <table>
+      <thead>
+        <tr><th>수탁 업체</th><th>위탁 업무</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Google LLC (Firebase)</td><td>클라우드 데이터 저장 및 사용자 인증</td></tr>
+        <tr><td>Apple Inc.</td><td>앱 내 결제(In-App Purchase) 처리</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 6 -->
+  <div class="section">
+    <h2>6. 이용자의 권리와 행사 방법</h2>
+    <p>이용자는 언제든지 다음과 같은 권리를 행사할 수 있습니다.</p>
+    <ul>
+      <li><strong>열람 요구:</strong> 수집된 개인정보의 확인을 요청할 수 있습니다.</li>
+      <li><strong>정정·삭제 요구:</strong> 개인정보의 오류에 대해 정정 또는 삭제를 요청할 수 있습니다.</li>
+      <li><strong>처리 정지 요구:</strong> 개인정보 처리의 정지를 요청할 수 있습니다.</li>
+      <li><strong>회원 탈퇴:</strong> 앱 내 설정에서 계정을 삭제하면 모든 데이터가 즉시 삭제됩니다.</li>
+    </ul>
+    <p>위 요청은 아래 연락처로 이메일을 보내주시면 지체 없이 처리하겠습니다.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="section">
+    <h2>7. 개인정보의 안전성 확보 조치</h2>
+    <ul>
+      <li>전송 구간 암호화(TLS/SSL)를 적용합니다.</li>
+      <li>Firebase 보안 규칙을 통해 본인의 데이터에만 접근 가능하도록 제한합니다.</li>
+      <li>구독 관련 데이터는 서버 측(Cloud Functions)에서만 기록하며, 클라이언트에서 직접 수정할 수 없습니다.</li>
+      <li>비밀번호는 Firebase Authentication에 의해 해시 처리되어 저장됩니다.</li>
+    </ul>
+  </div>
+
+  <!-- 8 -->
+  <div class="section">
+    <h2>8. 개인정보 보호 책임자</h2>
+    <table>
+      <thead>
+        <tr><th>구분</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>담당자</td><td>장세준</td></tr>
+        <tr><td>이메일</td><td><a href="mailto:inslot.app@gmail.com" style="color:var(--primary);">inslot.app@gmail.com</a></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;">개인정보 침해에 대한 신고·상담이 필요하신 경우 아래 기관에 문의하실 수 있습니다.</p>
+    <ul>
+      <li>개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118)</li>
+      <li>개인정보분쟁조정위원회 (www.kopico.go.kr / 1833-6972)</li>
+    </ul>
+  </div>
+
+  <!-- 9 -->
+  <div class="section">
+    <h2>9. 개인정보처리방침의 변경</h2>
+    <p>본 방침은 시행일로부터 적용되며, 변경 사항이 있을 경우 앱 내 공지 또는 본 페이지를 통해 안내합니다.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 Inslot. All rights reserved. &nbsp;|&nbsp; <a href="index.html">홈으로 돌아가기</a></p>
+</footer>
+
+</body>
+</html>
